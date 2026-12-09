@@ -23,3 +23,24 @@ function copyEmail() {
     navigator.clipboard.writeText(email);
     document.getElementById("copy-email-btn").innerText = "Gekopieerd!";
 }
+
+// Get the current year
+let currentYear = new Date().getFullYear();
+
+// Set portfolio owner name
+let myName = "Berken Canavar";
+
+// Calculate total basketball shots and snacks while building the portfolio
+let trainingDays = 14;
+let shotsPerDay = 25;
+let totalShots = trainingDays * shotsPerDay;
+
+let snackSessions = 8;
+let snacksPerSession = 1.5;
+let totalSnacks = Math.round(snackSessions * snacksPerSession);
+
+// Insert the full footer sentence into the #footer-text element
+let footerText = document.getElementById("footer-text");
+if (footerText) {
+    footerText.innerHTML = "© " + currentYear + " " + myName + " · Gebouwd met " + totalShots + " basketbalworpen en " + totalSnacks + " snacks";
+}
