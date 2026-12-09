@@ -1,58 +1,9 @@
-#cookie-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background-color: #000000;
-    color: white;
-    border-top: 2px solid forestgreen;
-    padding: 15px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    z-index: 1000;
-}
-
-#cookie-text {
-    color: lawngreen;
+- {
+    box-sizing: border-box;
     margin: 0;
-    text-align: left;
+    padding: 0;
 }
 
-.cookie-buttons {
-    display: flex;
-    gap: 10px;
-}
-
-#cookie-banner button,
-.cookie-btn {
-    padding: 8px 16px;
-    cursor: pointer;
-    border: none;
-    border-radius: 6px;
-    font-family: "Commissioner", sans-serif;
-    font-weight: bold;
-    font-size: 1rem;
-}
-
-#accept-button,
-.cookie-btn {
-    background-color: forestgreen;
-    color: black;
-}
-
-#refuse-button,
-#refuse-again-button {
-    background-color: crimson;
-    color: white;
-}
-
-/* Stap 3: Knop "Echt niet" standaard verbergen */
-#refuse-again-button {
-    display: none;
-}
 body {
     background-color: #132A13;
     font-family: "Commissioner", sans-serif;
@@ -71,12 +22,10 @@ main {
     flex: 1;
 }
 
-
-.db{
+.db {
     background-color: black;
     color: forestgreen;
 }
-
 
 nav {
     padding: 15px 20px;
@@ -259,8 +208,8 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: blue;
-    background-color: #D9D9D9;
+    color: white;
+    background-color: #000000;
     text-align: center;
 }
 
@@ -269,6 +218,11 @@ footer {
         flex-direction: column;
         align-items: center;
         gap: 10px;
+    }
+
+    .bla {
+        flex-direction: column;
+        align-items: center;
     }
 
     .pht {
