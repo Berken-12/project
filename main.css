@@ -4,62 +4,6 @@
     padding: 0;
 }
 
-#cookie-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background-color: #000000;
-    color: white;
-    border-top: 2px solid forestgreen;
-    padding: 15px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    z-index: 1000;
-}
-
-#cookie-text {
-    color: lawngreen;
-    margin: 0;
-    text-align: left;
-}
-
-.cookie-buttons {
-    display: flex;
-    gap: 10px;
-}
-
-#cookie-banner button,
-.cookie-btn {
-    padding: 8px 16px;
-    cursor: pointer;
-    border: none;
-    border-radius: 6px;
-    font-family: "Commissioner", sans-serif;
-    font-weight: bold;
-    font-size: 1rem;
-}
-
-#accept-button,
-.cookie-btn {
-    background-color: forestgreen;
-    color: black;
-}
-
-#refuse-button,
-#refuse-again-button {
-    background-color: crimson;
-    color: white;
-}
-
-/* Stap 3: Knop "Echt niet" standaard verbergen */
-#refuse-again-button {
-    display: none;
-}
-
 body {
     background-color: #132A13;
     font-family: "Commissioner", sans-serif;
@@ -115,6 +59,12 @@ h1 {
     color: forestgreen;
     font-size: clamp(2.5rem, 6vw, 4.3rem);
     text-align: center;
+}
+
+h2 {
+    color: forestgreen;
+    text-align: center;
+    margin-bottom: 10px;
 }
 
 p {
@@ -257,6 +207,87 @@ th, td {
     text-align: left;
 }
 
+.interview-box {
+    max-width: 900px;
+    gap: 20px;
+    padding: 35px 30px;
+}
+
+.interview-item {
+    width: 100%;
+    padding: 18px 20px;
+    border: 1px solid forestgreen;
+    border-radius: 8px;
+    background-color: #0b160b;
+}
+
+.interview-item h3 {
+    color: forestgreen;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.interview-item p {
+    color: lawngreen;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+}
+
+#cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #000000;
+    color: white;
+    border-top: 2px solid forestgreen;
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+}
+
+#cookie-text {
+    color: lawngreen;
+    margin: 0;
+    text-align: left;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+#cookie-banner button,
+.cookie-btn {
+    padding: 8px 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    font-family: "Commissioner", sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+#accept-button,
+.cookie-btn {
+    background-color: forestgreen;
+    color: black;
+}
+
+#refuse-button,
+#refuse-again-button {
+    background-color: crimson;
+    color: white;
+}
+
+#refuse-again-button {
+    display: none;
+}
+
 footer {
     width: 100%;
     padding: 25px;
@@ -264,7 +295,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: forestgreen;
+    color: white;
     background-color: #000000;
     text-align: center;
 }
@@ -276,8 +307,21 @@ footer {
         gap: 10px;
     }
 
+    .bla {
+        flex-direction: column;
+        align-items: center;
+    }
+
     .pht {
         width: 160px;
         height: 160px;
+    }
+
+    .interview-box {
+        padding: 20px 15px;
+    }
+
+    .interview-item {
+        padding: 14px 12px;
     }
 }
