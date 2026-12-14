@@ -12,21 +12,31 @@
 </head>
 
 <body>
-    <nav>
-        <ul class="menu">
-        <li><a class="tompaarel" href="index.html">Homepagina</a></li>
-        <li><a class="tompaarel" href="interview.html">Interview</a></li>
-        <li><a class="tompaarel" href="project.html">Project</a></li>
-        <li><a class="tompaarel" href="details.html">Tutorial</a></li>
-        <li><a class="tompaarel" href="contact.html">Contact</a></li>
-        <li><a class="tompaarel" href="opleiding.html">Opleiding</a></li>
-        <li><a class="tompaarel" href="blog.html">Blog</a></li>
-      </ul>
+    <header>
+        <nav>
+            <ul class="menu">
+                <li><a class="tompaarel" href="index.html">Homepagina</a></li>
+                <li><a class="tompaarel" href="interview.html">Interview</a></li>
+                <li><a class="tompaarel" href="project.html">Project</a></li>
+                <li><a class="tompaarel" href="details.html">Tutorial</a></li>
+                <li><a class="tompaarel" href="contact.html">Contact</a></li>
+                <li><a class="tompaarel" href="opleiding.html">Opleiding</a></li>
+                <li><a class="tompaarel" href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
     <div class="hero">
-        <h1 class="Bc">Homepagina</h1>
+        <h1 class="Bc" id="main-title">Goedemorgen! Welkom op mijn portfolio.</h1>
         <p class="Loc">Bedrijf locatie: schiedams weg 2241 cf</p>
-        <!-- Bonusopdracht: bij je contactgegevens -->
         <button id="copy-email-btn" class="cookie-btn" onclick="copyEmail()">Kopieer mijn e-mail</button>
+
+        <!-- Theme switch button and secret bonus theme button -->
+        <div style="margin-top: 15px;">
+            <button id="theme-button" class="cookie-btn" onclick="toggleTheme()">Dark</button>
+            <button id="secret-theme-btn" onclick="secretMode()" title="Geheim thema" style="background: transparent; border: none; cursor: pointer; font-size: 14px; opacity: 0.5;">🏀</button>
+        </div>
+        <p id="theme-message"></p>
     </div>
 
     <section class="bla">
@@ -40,7 +50,7 @@
         </div>
     </section>
 
-    <!-- Stap 1 & 7: Cookiebanner -->
+    <!-- Cookie banner -->
     <div id="cookie-banner">
         <p id="cookie-text">Wij gebruiken echte of digitale koekjes op deze site. Mag dat?</p>
         <div class="cookie-buttons">
