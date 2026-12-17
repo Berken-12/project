@@ -1,3 +1,43 @@
+// State variable to track whether the mobile menu is currently open
+let menuOpen = false;
+
+// Select menu elements and attach click event listener
+const menuButton = document.getElementById("menu-button");
+const menu = document.getElementById("menu");
+
+// Toggle mobile menu open/closed state and switch button icon
+function toggleMenu() {
+    if (!menu || !menuButton) return;
+
+    if (menuOpen === false) {
+        menu.classList.add("open");
+        menuButton.innerText = "✕";
+        menuOpen = true;
+    } else {
+        menu.classList.remove("open");
+        menuButton.innerText = "☰";
+        menuOpen = false;
+    }
+}
+
+if (menuButton) {
+    menuButton.addEventListener("click", toggleMenu);
+}
+
+// Bonus: Close mobile menu when a navigation link is clicked
+if (menu) {
+    const menuLinks = menu.querySelectorAll("a");
+    menuLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            menu.classList.remove("open");
+            if (menuButton) {
+                menuButton.innerText = "☰";
+            }
+            menuOpen = false;
+        });
+    });
+}
+
 // State variables to track current theme and total button clicks
 let isDark = false;
 let clickCount = 0;
@@ -63,38 +103,70 @@ function toggleTheme() {
 
     // Check highest threshold first so 20+ clicks isn't blocked by the >= 10 check
     let message = document.getElementById("theme-message");
-    if (clickCount >= 20) {
-        message.innerText = "Oke, je zit vast als NPC. Disco mode geactiveerd.";
-        document.body.style.backgroundColor = "#ff00cc";
-    } else if (clickCount >= 10) {
-        message.innerText = "Bro, kies gewoon.";
+    if (message) {
+        if (clickCount >= 20) {
+            message.innerText = "Oke, je zit vast als NPC. Disco mode geactiveerd.";
+            document.body.style.backgroundColor = "#ff00cc";
+        } else if (clickCount >= 10) {
+            message.innerText = "Bro, kies gewoon.";
+        }
     }
 }
 
-// Stap 4: Hide the cookie banner completely when accepted or closed
+// Hide the cookie banner completely when accepted or closed
 function acceptCookies() {
     document.getElementById("cookie-banner").style.display = "none";
 }
 
-// Stap 5: Update banner text, hide refuse button, and show the second refuse button
+// Update banner text, hide refuse button, and show the second refuse button
 function refuseCookies() {
     document.getElementById("cookie-text").innerText = "Serieus? Het zijn gewoon koekjes.";
     document.getElementById("refuse-button").style.display = "none";
     document.getElementById("refuse-again-button").style.display = "inline-block";
 }
 
-// Stap 6: Update banner text again, hide second refuse button, and change accept button to "Sluiten"
+// Update banner text again, hide second refuse button, and change accept button to "Sluiten"
 function refuseAgain() {
     document.getElementById("cookie-text").innerText = "Oke, dan eet ik ze zelf op.";
     document.getElementById("refuse-again-button").style.display = "none";
     document.getElementById("accept-button").innerText = "Sluiten";
 }
 
-// Bonus: Copy email address to clipboard and update button label
+// Copy email address to clipboard and update button label
 function copyEmail() {
     const email = "berken@voorbeeld.nl";
     navigator.clipboard.writeText(email);
     document.getElementById("copy-email-btn").innerText = "Gekopieerd!";
+}
+
+// Get current hour, day, and formatted time to display a time-based greeting and background color
+let now = new Date();
+let hour = now.getHours();
+let day = now.getDay();
+let time = now.toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+
+let greeting = document.getElementById("greeting");
+let greetingBox = document.getElementById("greeting-box");
+
+if (greeting && greetingBox) {
+    if (hour < 6) {
+        greeting.innerHTML = "Het is " + time + " — Nog wakker? Nog een potje gamen zeker? 🌙";
+        greetingBox.style.backgroundColor = "#060d1f";
+    } else if (hour < 12) {
+        greeting.innerHTML = "Het is " + time + " — Goedemorgen! Al ontbeten of meteen naar de les gerend? ☀️";
+        greetingBox.style.backgroundColor = "#1b3b1b";
+    } else if (hour < 18) {
+        greeting.innerHTML = "Het is " + time + " — Goedemiddag! Pauze of nog even doorknallen? 🕒";
+        greetingBox.style.backgroundColor = "#0f2e18";
+    } else {
+        greeting.innerHTML = "Het is " + time + " — Goedenavond! Tijd voor een potje gamen of de sportschool? 🎮";
+        greetingBox.style.backgroundColor = "#161029";
+    }
+
+    // Bonus: Add extra school reminder on weekdays between 9:00 and 15:00
+    if (day >= 1 && day <= 5 && hour >= 9 && hour < 15) {
+        greeting.innerHTML += "<br>Hé, zou jij nu niet in de les zitten? 📚";
+    }
 }
 
 // Get the current year

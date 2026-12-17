@@ -29,6 +29,23 @@ main {
 
 nav {
     padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Hamburger menu toggle button (hidden on larger screens) */
+#menu-button {
+    display: none;
+    background-color: forestgreen;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
 }
 
 nav ul {
@@ -300,13 +317,26 @@ footer {
     text-align: center;
 }
 
-@media (max-width: 600px) {
-    nav ul {
+/* Mobile menu layout for screens up to 768px */
+@media (max-width: 768px) {
+    #menu-button {
+        display: inline-block;
+    }
+
+    #menu {
+        display: none;
         flex-direction: column;
         align-items: center;
         gap: 10px;
+        width: 100%;
     }
 
+    #menu.open {
+        display: flex;
+    }
+}
+
+@media (max-width: 600px) {
     .bla {
         flex-direction: column;
         align-items: center;
