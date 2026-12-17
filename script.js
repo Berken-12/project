@@ -24,7 +24,7 @@ if (menuButton) {
     menuButton.addEventListener("click", toggleMenu);
 }
 
-// Bonus: Close mobile menu when a navigation link is clicked
+// Close mobile menu when a navigation link is clicked
 if (menu) {
     const menuLinks = menu.querySelectorAll("a");
     menuLinks.forEach(link => {
@@ -72,7 +72,7 @@ function darkMode() {
     });
 }
 
-// Bonus: Activate a secret basketball-inspired purple and gold theme
+// Activate a secret basketball-inspired purple and gold theme
 function secretMode() {
     document.body.style.backgroundColor = "#3b1d5e";
     document.body.style.color = "#fdb927";
@@ -163,10 +163,102 @@ if (greeting && greetingBox) {
         greetingBox.style.backgroundColor = "#161029";
     }
 
-    // Bonus: Add extra school reminder on weekdays between 9:00 and 15:00
+    // Add extra school reminder on weekdays between 9:00 and 15:00
     if (day >= 1 && day <= 5 && hour >= 9 && hour < 15) {
         greeting.innerHTML += "<br>Hé, zou jij nu niet in de les zitten? 📚";
     }
+}
+
+// Wrapped section: select cards and answer elements
+const cardDays = document.getElementById("card-days");
+const cardGaming = document.getElementById("card-gaming");
+const cardBasketball = document.getElementById("card-basketball");
+const cardPizza = document.getElementById("card-pizza");
+
+const answerDays = document.getElementById("answer-days");
+const answerGaming = document.getElementById("answer-gaming");
+const answerBasketball = document.getElementById("answer-basketball");
+const answerPizza = document.getElementById("answer-pizza");
+const wrappedComplete = document.getElementById("wrapped-complete");
+
+if (cardDays !== null && cardGaming !== null && cardBasketball !== null && cardPizza !== null) {
+    // Calculate age and four life statistics based on birth year and current year
+    let birthYear = 2008;
+    let currentWrappedYear = new Date().getFullYear();
+    let ageInYears = currentWrappedYear - birthYear;
+
+    let ageInDays = ageInYears * 365;
+    let gamingHours = ageInYears * 150;
+    let basketballGames = ageInYears * 24;
+    let pizzasEaten = ageInYears * 18;
+
+    // Populate each hidden answer element with its calculated value
+    answerDays.innerHTML = ageInDays.toLocaleString("nl-NL") + " dagen";
+    answerGaming.innerHTML = "± " + gamingHours.toLocaleString("nl-NL") + " uur";
+    answerBasketball.innerHTML = basketballGames.toLocaleString("nl-NL") + " wedstrijden";
+    answerPizza.innerHTML = pizzasEaten.toLocaleString("nl-NL") + " pizza's";
+
+    // Track opened cards so the final summary message appears once all 4 are revealed
+    let openedDays = false;
+    let openedGaming = false;
+    let openedBasketball = false;
+    let openedPizza = false;
+
+    // Check if all four cards have been opened and show the closing text
+    function checkAllOpened() {
+        if (openedDays && openedGaming && openedBasketball && openedPizza && wrappedComplete) {
+            wrappedComplete.innerText = "Dat was mijn leven in getallen!";
+        }
+    }
+
+    // Reveal the total days lived on click
+    function showDays() {
+        answerDays.style.display = "block";
+        openedDays = true;
+        checkAllOpened();
+    }
+
+    // Reveal total gaming hours on click
+    function showGaming() {
+        answerGaming.style.display = "block";
+        openedGaming = true;
+        checkAllOpened();
+    }
+
+    // Reveal total basketball games played on click
+    function showBasketball() {
+        answerBasketball.style.display = "block";
+        openedBasketball = true;
+        checkAllOpened();
+    }
+
+    // Reveal total pizzas eaten on click
+    function showPizza() {
+        answerPizza.style.display = "block";
+        openedPizza = true;
+        checkAllOpened();
+    }
+
+    // Scale card slightly up when hovered and reset on mouse leave
+    function handleMouseOver(event) {
+        event.currentTarget.style.transform = "scale(1.05)";
+    }
+
+    function handleMouseOut(event) {
+        event.currentTarget.style.transform = "scale(1)";
+    }
+
+    // Attach click and hover event listeners to all four cards
+    cardDays.addEventListener("click", showDays);
+    cardGaming.addEventListener("click", showGaming);
+    cardBasketball.addEventListener("click", showBasketball);
+    cardPizza.addEventListener("click", showPizza);
+
+    const wrappedCards = [cardDays, cardGaming, cardBasketball, cardPizza];
+    wrappedCards.forEach(card => {
+        card.addEventListener("mouseover", handleMouseOver);
+        card.addEventListener("mouseout", handleMouseOut);
+    });
 }
 
 // Get the current year

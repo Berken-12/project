@@ -27,29 +27,54 @@
         </nav>
     </header>
 
-    <div class="hero" id="greeting-box">
-        <h1 class="Bc" id="main-title">Goedemorgen! Welkom op mijn portfolio.</h1>
-        <h2 id="greeting"></h2>
-        <p class="Loc">Bedrijf locatie: schiedams weg 2241 cf</p>
-        <button id="copy-email-btn" class="cookie-btn" onclick="copyEmail()">Kopieer mijn e-mail</button>
+    <main>
+        <div class="hero" id="greeting-box">
+            <h1 class="Bc" id="main-title">Goedemorgen! Welkom op mijn portfolio.</h1>
+            <h2 id="greeting"></h2>
+            <p class="Loc">Bedrijf locatie: schiedams weg 2241 cf</p>
+            <button id="copy-email-btn" class="cookie-btn" onclick="copyEmail()">Kopieer mijn e-mail</button>
 
-        <div style="margin-top: 15px;">
-            <button id="theme-button" class="cookie-btn" onclick="toggleTheme()">Dark</button>
-            <button id="secret-theme-btn" onclick="secretMode()" title="Geheim thema" style="background: transparent; border: none; cursor: pointer; font-size: 14px; opacity: 0.5;">🏀</button>
+            <div style="margin-top: 15px;">
+                <button id="theme-button" class="cookie-btn" onclick="toggleTheme()">Dark</button>
+                <button id="secret-theme-btn" onclick="secretMode()" title="Geheim thema" style="background: transparent; border: none; cursor: pointer; font-size: 14px; opacity: 0.5;">🏀</button>
+            </div>
+            <p id="theme-message"></p>
         </div>
-        <p id="theme-message"></p>
-    </div>
 
-    <section class="bla">
-        <div class="hero5">
-            <h2 class="ab">Over mij</h2>
-            <p>Ik doe veel aan gamen. Mijn favorite sport is basketbal. Ik hou van katten en eten. Ik ben vaak buiten en ik ga naar de sportschool met mijn vriendje</p>
-        </div>
-        <div class="hero5">
-            <h2 class="ab">Mijn werk leven</h2>
-            <p>Ik werk voor paar weken bij de Dominos en nog stage bij de Dirk</p>
-        </div>
-    </section>
+        <section class="bla">
+            <div class="hero5">
+                <h2 class="ab">Over mij</h2>
+                <p>Ik doe veel aan gamen. Mijn favorite sport is basketbal. Ik hou van katten en eten. Ik ben vaak buiten en ik ga naar de sportschool met mijn vriendje</p>
+            </div>
+            <div class="hero5">
+                <h2 class="ab">Mijn werk leven</h2>
+                <p>Ik werk voor paar weken bij de Dominos en nog stage bij de Dirk</p>
+            </div>
+        </section>
+
+        <section class="wrapped-section" id="wrapped-section">
+            <h2>Mijn leven: Wrapped</h2>
+            <div class="wrapped-grid">
+                <div class="wrapped-card" id="card-days">
+                    <p class="question">Hoe oud ben ik in dagen?</p>
+                    <p class="answer" id="answer-days"></p>
+                </div>
+                <div class="wrapped-card" id="card-gaming">
+                    <p class="question">Hoeveel uur heb ik gegamed?</p>
+                    <p class="answer" id="answer-gaming"></p>
+                </div>
+                <div class="wrapped-card" id="card-basketball">
+                    <p class="question">Hoeveel basketbalwedstrijden heb ik gespeeld?</p>
+                    <p class="answer" id="answer-basketball"></p>
+                </div>
+                <div class="wrapped-card" id="card-pizza">
+                    <p class="question">Hoeveel pizza's heb ik gegeten?</p>
+                    <p class="answer" id="answer-pizza"></p>
+                </div>
+            </div>
+            <p id="wrapped-complete"></p>
+        </section>
+    </main>
 
     <div id="cookie-banner">
         <p id="cookie-text">Wij gebruiken echte of digitale koekjes op deze site. Mag dat?</p>
